@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Metabolic Guard Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#0a0e14",
+                        "surface-bright": "#353940",
+                        "on-error": "#690005",
+                        "tertiary-fixed-dim": "#ffb5a0",
+                        "on-tertiary-container": "#a02a00",
+                        "on-secondary-container": "#adb8d3",
+                        "on-primary-fixed-variant": "#005141",
+                        "surface-container": "#1c2026",
+                        "primary": "#6fffd9",
+                        "surface-container-high": "#262a31",
+                        "inverse-primary": "#006b57",
+                        "on-primary": "#00382c",
+                        "surface-tint": "#00e0b8",
+                        "surface-variant": "#31353c",
+                        "inverse-surface": "#dfe2eb",
+                        "primary-container": "#00e5bc",
+                        "on-surface-variant": "#b9cac3",
+                        "surface-container-highest": "#31353c",
+                        "tertiary-fixed": "#ffdbd1",
+                        "primary-fixed-dim": "#00e0b8",
+                        "tertiary": "#ffe1d9",
+                        "on-tertiary": "#5f1500",
+                        "on-secondary-fixed-variant": "#3c475d",
+                        "surface-container-low": "#181c22",
+                        "secondary-container": "#3e4960",
+                        "on-tertiary-fixed-variant": "#862200",
+                        "inverse-on-surface": "#2d3137",
+                        "on-background": "#dfe2eb",
+                        "surface-dim": "#10141a",
+                        "error-container": "#93000a",
+                        "tertiary-container": "#ffbba8",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed": "#002019",
+                        "on-secondary": "#263046",
+                        "primary-fixed": "#42fdd3",
+                        "background": "#10141a",
+                        "outline-variant": "#3b4a44",
+                        "secondary-fixed": "#d7e2ff",
+                        "on-secondary-fixed": "#101b30",
+                        "outline": "#84948e",
+                        "secondary": "#bbc6e2",
+                        "on-primary-container": "#00614f",
+                        "error": "#ffb4ab",
+                        "on-surface": "#dfe2eb",
+                        "on-tertiary-fixed": "#3b0900",
+                        "secondary-fixed-dim": "#bbc6e2",
+                        "surface": "#10141a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #10141a;
+            color: #dfe2eb;
+            font-family: 'Inter', sans-serif;
+        }
+        .biometric-glass {
+            background: rgba(49, 53, 60, 0.4);
+            backdrop-filter: blur(16px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-[#10141a] dark:bg-[#10141a] w-full top-0 px-6 py-4 sticky z-50">
+<div class="flex justify-between items-center w-full max-w-screen-xl mx-auto">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant/30">
+<img class="w-full h-full object-cover" data-alt="Close-up portrait of a professional male in a clean clinic environment with high-key soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWR7sntBH_WwwQyZ6OVL51UvN-ZYHJTcfxniduAJDrGrSLXxvxK_ICfdEMFJdoWPbCxOTUm31x44DWlmZSHnoqGflgiG1gL4r_NRFHtOulvsIBlhgzk5_HZOSXR_ChL7oFs2IbM3IdPCSXs0DnALTOHmu4fpq00lvJCNaQJqmkq7aGf6H6TbJ9rqYFaDS6UD_WZ14wuKPI03iCMuAJTDFxSALXvH8w75YPdlB5T3tZL8V4JambqEAhYWj8Pbd3xvJb6vDTK9I4-8t9"/>
+</div>
+</div>
+<h1 class="text-lg font-black tracking-tighter text-[#6fffd9] font-['Manrope']">METABOLIC GUARD</h1>
+<button class="text-[#84948e] hover:opacity-80 transition-opacity active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="flex-grow px-6 pt-4 pb-32 max-w-screen-xl mx-auto w-full space-y-10">
+<!-- Upper Section: Metabolic Stability Score -->
+<section class="relative flex flex-col items-center justify-center py-8">
+<div class="relative w-64 h-64 flex items-center justify-center">
+<!-- Circular Indicator SVG -->
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-container-high" cx="128" cy="128" fill="transparent" r="110" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary" cx="128" cy="128" fill="transparent" r="110" stroke="currentColor" stroke-dasharray="691" stroke-dashoffset="103" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute flex flex-col items-center text-center">
+<span class="text-[label-sm] font-label uppercase tracking-[0.1em] text-outline mb-1">Stability Index</span>
+<div class="flex items-baseline gap-1">
+<span class="text-6xl font-headline font-extrabold text-on-surface">85</span>
+<span class="text-xl font-headline text-outline">/100</span>
+</div>
+<span class="text-sm font-body text-primary font-semibold mt-2">Optimal State</span>
+</div>
+</div>
+<div class="mt-8 grid grid-cols-2 gap-4 w-full max-w-md">
+<div class="bg-surface-container-low p-4 rounded-xl flex flex-col">
+<span class="text-xs text-outline font-label uppercase tracking-wider mb-1">Glucose</span>
+<span class="text-xl font-headline font-bold text-on-surface">94 <span class="text-xs text-outline font-normal">mg/dL</span></span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-xl flex flex-col">
+<span class="text-xs text-outline font-label uppercase tracking-wider mb-1">Variability</span>
+<span class="text-xl font-headline font-bold text-on-surface">12% <span class="text-xs text-outline font-normal">Low</span></span>
+</div>
+</div>
+</section>
+<!-- Middle Section: Contextual Intelligence Bento -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Calendar Context Card -->
+<div class="biometric-glass p-6 rounded-[24px] relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-20">
+<span class="material-symbols-outlined text-6xl" data-icon="event">event</span>
+</div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-4">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-xs font-label text-primary uppercase tracking-widest font-bold">Upcoming Context</span>
+</div>
+<h3 class="text-2xl font-headline font-bold text-on-surface mb-2">Project Review</h3>
+<p class="text-outline font-body">Today @ 2:00 PM (In 45 min)</p>
+<div class="mt-6 flex items-center gap-4 bg-surface-container-lowest/50 p-3 rounded-lg border border-outline-variant/10">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="lightbulb">lightbulb</span>
+</div>
+<p class="text-sm text-on-surface-variant font-body">Focus on hydration before the meeting starts.</p>
+</div>
+</div>
+</div>
+<!-- Risk Warning Card -->
+<div class="bg-tertiary-container/10 p-6 rounded-[24px] border border-tertiary-container/20 relative overflow-hidden">
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-tertiary" data-icon="warning">warning</span>
+<span class="text-xs font-label text-tertiary uppercase tracking-widest font-bold">Health Alert</span>
+</div>
+<h3 class="text-2xl font-headline font-bold text-tertiary mb-2">Risk of Energy Crash</h3>
+<div class="flex items-center gap-2 mb-4">
+<span class="px-2 py-0.5 rounded-full bg-tertiary text-on-tertiary text-[10px] font-bold uppercase">Moderate Risk</span>
+</div>
+<p class="text-on-surface-variant font-body text-sm leading-relaxed">
+                        Poor sleep detected (5h 12m). Your metabolic threshold is lower today. Avoid high-carb snacks before 3:00 PM.
+                    </p>
+</div>
+<div class="absolute -bottom-4 -right-4 opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-9xl text-tertiary" data-icon="bedtime">bedtime</span>
+</div>
+</div>
+</section>
+<!-- Lower Section: Recent Activity Horizontal Scroller -->
+<section class="space-y-4">
+<div class="flex justify-between items-end">
+<h2 class="text-xl font-headline font-extrabold text-on-surface tracking-tight">Recent Activity</h2>
+<button class="text-xs font-label text-primary uppercase tracking-widest hover:underline">View All</button>
+</div>
+<div class="flex overflow-x-auto gap-4 pb-4 no-scrollbar">
+<!-- Meal Card 1 -->
+<div class="flex-shrink-0 w-72 bg-surface-container p-4 rounded-2xl">
+<div class="h-32 w-full rounded-xl overflow-hidden mb-4">
+<img class="w-full h-full object-cover" data-alt="Healthy buddha bowl with avocado, quinoa, and fresh greens, shot top-down with natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeJZaXACWKnsT-nZ7xHKE9r8xs-SBSamXGHZD_zmGFXQdSuEhNv8nlihbSXNpCjwn9R2_yUwduq8LwWzZLBkkUIe9o22OgUGiEtpBX6M8HX1JoF8hP_DnpIpT-poq4PLbG_PfjHucXQikPj-gaXTm6_jv-kUJtmOarl3jM8su_sD-6je5-8bvtKccfMULlOv_hJthfXIsxNjNYBQr-WewB-4JZiYsYsLB5Qy5FuNheqIknK_bDGgWelEqd5jHJ0e95dvwcoO17vG9j"/>
+</div>
+<div class="flex justify-between items-start mb-2">
+<div>
+<h4 class="font-headline font-bold text-on-surface">Quinoa Salad Bowl</h4>
+<p class="text-xs text-outline">12:30 PM • Lunch</p>
+</div>
+<span class="bg-primary/20 text-primary px-2 py-1 rounded-md text-[10px] font-bold">OPTIMAL</span>
+</div>
+<div class="flex items-center gap-2 mt-4 text-xs font-body text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="trending_flat">trending_flat</span>
+<span>High Stability (Delta: 8 mg/dL)</span>
+</div>
+</div>
+<!-- Meal Card 2 -->
+<div class="flex-shrink-0 w-72 bg-surface-container p-4 rounded-2xl">
+<div class="h-32 w-full rounded-xl overflow-hidden mb-4">
+<img class="w-full h-full object-cover" data-alt="Assorted morning pastries and coffee on a dark rustic wooden table, atmospheric morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBGEuZupFoZFQLUBlGvBA8VCthSxR3hgseJQVmOfDA_APprRn5dDZc-BoXHuQglkuVQJYVXFz00WH7C5B2Tp-M2OIYTubrWdoz4lzfObjb25LZZ6hPXb_lXNcvsewV9ycciUdQo9awztbLsh1dkLdVc2dNV6tNvhSz1oQosrfwnr-GFx81dSz_spfuWosxyG4Me6-flm02a3ZBakF1HRtpxVcW-b9KS8Kics60ArM32VU5uD3G0YyzzhJ3TN-61ufrsD6800sJgLuW"/>
+</div>
+<div class="flex justify-between items-start mb-2">
+<div>
+<h4 class="font-headline font-bold text-on-surface">Greek Yogurt &amp; Nuts</h4>
+<p class="text-xs text-outline">8:15 AM • Breakfast</p>
+</div>
+<span class="bg-primary/20 text-primary px-2 py-1 rounded-md text-[10px] font-bold">LOW SPIKE</span>
+</div>
+<div class="flex items-center gap-2 mt-4 text-xs font-body text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="trending_up">trending_up</span>
+<span>Minor Spike (Delta: 14 mg/dL)</span>
+</div>
+</div>
+<!-- Activity Card -->
+<div class="flex-shrink-0 w-72 bg-surface-container p-4 rounded-2xl border border-primary/10">
+<div class="h-32 w-full bg-primary-container/10 rounded-xl mb-4 flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-primary" data-icon="directions_walk">directions_walk</span>
+</div>
+<div class="flex justify-between items-start mb-2">
+<div>
+<h4 class="font-headline font-bold text-on-surface">Evening Walk</h4>
+<p class="text-xs text-outline">Yesterday • 25 min</p>
+</div>
+<span class="bg-primary/20 text-primary px-2 py-1 rounded-md text-[10px] font-bold">RECOVERY</span>
+</div>
+<div class="flex items-center gap-2 mt-4 text-xs font-body text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="show_chart">show_chart</span>
+<span>Glucose Clearance: High</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-6 pb-8 pt-4 bg-[#10141a]/60 backdrop-blur-xl z-50 rounded-t-[32px] border-t border-[#3b4a44]/15 shadow-[0_-10px_40px_rgba(0,0,0,0.3)]">
+<button class="flex flex-col items-center justify-center text-[#6fffd9] transition-all duration-300 active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="dashboard" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-['Inter'] text-[10px] font-medium tracking-wide mt-1">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#84948e] hover:text-[#6fffd9] active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="center_focus_strong">center_focus_strong</span>
+<span class="font-['Inter'] text-[10px] font-medium tracking-wide mt-1">Scan</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#84948e] hover:text-[#6fffd9] active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="font-['Inter'] text-[10px] font-medium tracking-wide mt-1">Trends</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#84948e] hover:text-[#6fffd9] active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-['Inter'] text-[10px] font-medium tracking-wide mt-1">Profile</span>
+</button>
+</nav>
+<!-- FAB Suppression: Contextually hidden based on dashboard view -->
+</body></html>
