@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Metabolic Guard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#0a0e14",
+                        "surface-container": "#1c2026",
+                        "surface-container-high": "#262a31",
+                        "primary": "#6fffd9",
+                        "on-primary": "#00382c",
+                        "outline": "#84948e",
+                        "background": "#10141a",
+                        "on-background": "#dfe2eb",
+                        "tertiary": "#ffe1d9",
+                        "tertiary-container": "#ffbba8",
+                        "on-tertiary": "#5f1500"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #10141a;
+            color: #dfe2eb;
+            font-family: 'Inter', sans-serif;
+            min-height: max(884px, 100dvh);
+            overflow-x: hidden;
+        }
+        .biometric-glass {
+            background: rgba(49, 53, 60, 0.4);
+            backdrop-filter: blur(16px);
+        }
+        .hidden-view {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+    
+    <!-- TopAppBar -->
+    <header class="bg-[#10141a] w-full top-0 px-6 py-4 sticky z-50">
+        <div class="flex justify-between items-center w-full max-w-screen-xl mx-auto">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full overflow-hidden border border-outline/30 bg-gray-500">
+                    <img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWR7sntBH_WwwQyZ6OVL51UvN-ZYHJTcfxniduAJDrGrSLXxvxK_ICfdEMFJdoWPbCxOTUm31x44DWlmZSHnoqGflgiG1gL4r_NRFHtOulvsIBlhgzk5_HZOSXR_ChL7oFs2IbM3IdPCSXs0DnALTOHmu4fpq00lvJCNaQJqmkq7aGf6H6TbJ9rqYFaDS6UD_WZ14wuKPI03iCMuAJTDFxSALXvH8w75YPdlB5T3tZL8V4JambqEAhYWj8Pbd3xvJb6vDTK9I4-8t9"/>
+                </div>
+            </div>
+            <h1 class="text-lg font-black tracking-tighter text-primary font-['Manrope']">METABOLIC GUARD</h1>
+            <button class="text-outline hover:opacity-80 transition-opacity active:scale-95 duration-150">
+                <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- VIEWS CONTAINER -->
+    <main class="flex-grow px-6 pt-4 pb-32 max-w-screen-xl mx-auto w-full space-y-10 relative">
+        
+        <!-- ======================= -->
+        <!-- DASHBOARD VIEW          -->
+        <!-- ======================= -->
+        <div id="dashboard-view" class="space-y-10">
+            <!-- Upper Section: Metabolic Stability Score -->
+            <section class="relative flex flex-col items-center justify-center py-8">
+                <div class="relative w-64 h-64 flex items-center justify-center">
+                    <svg class="w-full h-full transform -rotate-90">
+                        <circle class="text-surface-container-high" cx="128" cy="128" fill="transparent" r="110" stroke="currentColor" stroke-width="8"></circle>
+                        <circle class="text-primary" cx="128" cy="128" fill="transparent" r="110" stroke="currentColor" stroke-dasharray="691" stroke-dashoffset="103" stroke-linecap="round" stroke-width="12"></circle>
+                    </svg>
+                    <div class="absolute flex flex-col items-center text-center">
+                        <span class="text-[label-sm] font-label uppercase tracking-[0.1em] text-outline mb-1">Stability Index</span>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-6xl font-headline font-extrabold text-white">85</span>
+                            <span class="text-xl font-headline text-outline">/100</span>
+                        </div>
+                        <span class="text-sm font-body text-primary font-semibold mt-2">Optimal State</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contextual Intelligence Bento -->
+            <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Calendar Context Card -->
+                <div class="biometric-glass p-6 rounded-[24px] relative overflow-hidden group">
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="w-2 h-2 rounded-full bg-primary"></span>
+                            <span class="text-xs font-label text-primary uppercase tracking-widest font-bold">Upcoming Context</span>
+                        </div>
+                        <h3 class="text-2xl font-headline font-bold text-white mb-2">Project Review</h3>
+                        <p class="text-outline font-body">Today @ 2:00 PM (In 45 min)</p>
+                    </div>
+                </div>
+                <!-- Risk Warning Card -->
+                <div class="bg-tertiary-container/10 p-6 rounded-[24px] border border-tertiary-container/20 relative overflow-hidden">
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="material-symbols-outlined text-tertiary">warning</span>
+                            <span class="text-xs font-label text-tertiary uppercase tracking-widest font-bold">Health Alert</span>
+                        </div>
+                        <h3 class="text-2xl font-headline font-bold text-tertiary mb-2">Risk of Energy Crash</h3>
+                        <p class="text-[#b9cac3] font-body text-sm leading-relaxed">
+                            Poor sleep detected (5h 12m). Your metabolic threshold is lower today. Avoid high-carb snacks before 3:00 PM.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ======================= -->
+        <!-- SCAN VIEW               -->
+        <!-- ======================= -->
+        <div id="scan-view" class="hidden-view flex flex-col items-center justify-center p-4">
+            <div class="relative w-full max-w-md aspect-[9/16] rounded-[40px] overflow-hidden bg-surface-container-lowest shadow-2xl flex flex-col items-center justify-center">
+                <!-- Live Video Feed -->
+                <video id="cameraFeed" class="w-full h-full object-cover" autoplay playsinline></video>
+                <!-- Image Overlay for processed result -->
+                <img id="processedImage" class="absolute inset-0 w-full h-full object-cover hidden" />
+
+                <!-- Scanning Visual (While waiting for result) -->
+                <div id="scanIndicator" class="absolute hidden top-1/2 w-full h-2 bg-gradient-to-r from-transparent via-primary to-transparent opacity-50 animate-pulse"></div>
+
+                <!-- Privacy Badge -->
+                <div class="absolute bottom-6 left-6 biometric-glass px-3 py-2 rounded-xl flex items-center gap-2 border border-outline/10 z-10">
+                    <span class="material-symbols-outlined text-primary text-lg">shield_person</span>
+                    <span class="text-[10px] font-medium text-white uppercase tracking-widest">Edge-AI On</span>
+                </div>
+            </div>
+
+            <!-- Nudge Card (Initially Hidden) -->
+            <div id="nudgeCard" class="hidden mt-6 w-full max-w-md biometric-glass p-4 rounded-2xl border border-tertiary/20 flex items-start gap-4">
+                <div class="p-2 rounded-xl bg-tertiary-container">
+                    <span class="material-symbols-outlined text-on-tertiary">warning</span>
+                </div>
+                <div>
+                    <p class="text-tertiary font-headline font-bold text-sm tracking-tight" id="nudgeText">Analyzing...</p>
+                </div>
+            </div>
+
+            <!-- Action Button -->
+            <div class="mt-6 w-full max-w-md px-4">
+                <button id="analyzeBtn" class="w-full bg-gradient-to-r from-primary to-[#00614f] p-[1px] rounded-2xl group transition-all active:scale-95 duration-150">
+                    <div class="bg-[#10141a] group-hover:bg-transparent transition-colors rounded-[15px] py-4 flex items-center justify-center gap-3">
+                        <span class="material-symbols-outlined text-primary group-hover:text-on-primary">auto_awesome</span>
+                        <span class="font-headline font-extrabold text-primary group-hover:text-on-primary tracking-wide text-sm uppercase">Analyze with Gemini</span>
+                    </div>
+                </button>
+            </div>
+            
+            <canvas id="canvas" class="hidden"></canvas>
+        </div>
+
+    </main>
+
+    <!-- BottomNavBar -->
+    <nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-6 pb-8 pt-4 bg-[#10141a]/60 backdrop-blur-xl z-50 rounded-t-[32px] border-t border-outline/15 shadow-[0_-10px_40px_rgba(0,0,0,0.3)]">
+        <button id="navDashboard" class="flex flex-col items-center justify-center text-primary transition-all duration-300 active:scale-90 nav-btn">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="font-['Inter'] text-[10px] font-medium tracking-wide mt-1">Dashboard</span>
+        </button>
+        <button id="navScan" class="flex flex-col items-center justify-center text-outline hover:text-primary active:scale-90 nav-btn">
+            <span class="material-symbols-outlined">center_focus_strong</span>
+            <span class="font-['Inter'] text-[10px] font-medium tracking-wide mt-1">Scan</span>
+        </button>
+    </nav>
+
+    <script>
+        // Tab Navigation
+        const btnDashboard = document.getElementById('navDashboard');
+        const btnScan = document.getElementById('navScan');
+        const viewDashboard = document.getElementById('dashboard-view');
+        const viewScan = document.getElementById('scan-view');
+
+        function setNavActive(btnActive, btnInactive) {
+            btnActive.classList.replace('text-outline', 'text-primary');
+            btnInactive.classList.replace('text-primary', 'text-outline');
+        }
+
+        btnDashboard.addEventListener('click', () => {
+            viewDashboard.classList.remove('hidden-view');
+            viewScan.classList.add('hidden-view');
+            setNavActive(btnDashboard, btnScan);
+            stopCamera();
+        });
+
+        btnScan.addEventListener('click', () => {
+            viewScan.classList.remove('hidden-view');
+            viewDashboard.classList.add('hidden-view');
+            setNavActive(btnScan, btnDashboard);
+            startCamera();
+        });
+
+        // Camera & AI Logic
+        const video = document.getElementById('cameraFeed');
+        const canvas = document.getElementById('canvas');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const nudgeCard = document.getElementById('nudgeCard');
+        const nudgeText = document.getElementById('nudgeText');
+        const processedImage = document.getElementById('processedImage');
+        const scanIndicator = document.getElementById('scanIndicator');
+        let stream = null;
+
+        async function startCamera() {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+                video.srcObject = stream;
+                processedImage.classList.add('hidden'); // hide processed img
+                video.classList.remove('hidden');       // show live video
+                nudgeCard.classList.add('hidden');
+            } catch (err) {
+                console.error("Camera access denied or unvailable.", err);
+                alert("Camera access is required for scanning.");
+            }
+        }
+
+        function stopCamera() {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                video.srcObject = null;
+            }
+        }
+
+        analyzeBtn.addEventListener('click', async () => {
+            if(!stream) return;
+            
+            // UI Loading state
+            scanIndicator.classList.remove('hidden');
+            nudgeCard.classList.add('hidden');
+            analyzeBtn.disabled = true;
+            
+            // Capture frame
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            const base64Image = canvas.toDataURL('image/jpeg');
+
+            try {
+                // Send to backend
+                const response = await fetch('http://localhost:8000/api/v1/analyze', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        image: base64Image,
+                        schedule: "Upcoming 1 hour high stakes meeting at 2 PM",
+                        sleep_quality: "Poor sleep (5h 12m)"
+                    })
+                });
+                const data = await response.json();
+                
+                // Show result image
+                if (data.annotated_image) {
+                    processedImage.src = data.annotated_image;
+                    video.classList.add('hidden');
+                    processedImage.classList.remove('hidden');
+                }
+
+                // Show nudge
+                if (data.nudge) {
+                    nudgeText.innerText = data.nudge;
+                    nudgeCard.classList.remove('hidden');
+                }
+
+            } catch (error) {
+                console.error(error);
+                nudgeText.innerText = "Error connecting to Edge ML Engine.";
+                nudgeCard.classList.remove('hidden');
+            } finally {
+                scanIndicator.classList.add('hidden');
+                analyzeBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
